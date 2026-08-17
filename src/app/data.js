@@ -4,7 +4,8 @@ export const profile = {
   name: "Aditya Sawant",
   roles: [
     { label: "MS CS", org: "University at Buffalo", href: "https://www.buffalo.edu/" },
-    { label: "Software Development Intern", org: "Channel Core", href: "https://www.channelcore.io/" },
+    { label: "Research Assistant", org: "CUBS", href: "https://www.buffalo.edu/cubs.html" },
+    { label: "Ex — Software Development Intern", org: "Channel Core", href: "https://www.channelcore.io/" },
     { label: "Ex — SDE", org: "CarTrade Tech", href: "https://www.cartradetech.com/" },
   ],
   tagline: "Full-stack engineer. Production-minded, systems-first.",
@@ -20,15 +21,29 @@ export const about =
 
 export const work = [
   {
-    date: "May 2026 — Aug 2026",
+    date: "Feb 2026 — Present",
+    title: "Research Assistant",
+    company: "CUBS — SUNY Research Foundation",
+    location: "Buffalo, New York",
+    titleLink: "https://www.buffalo.edu/cubs.html",
+    tags: ["Python", "Playwright", "LLM/RAG", "OpenSearch", "pgvector", "React", "OpenShift"],
+    body: [
+      "Designed a 3-stage async streaming pipeline (scrape → LLM extract → persist) with backpressure-bounded queues across Playwright/BeautifulSoup scrapers for NIH, PCORI, and AAMC grant sources — retry-only persistence keeps the happy path off disk.",
+      "Built a dual-strategy LLM extraction system (field-level summarization vs. full-document structured extraction) against an OpenAI-compatible gateway, replacing brittle per-field scraping.",
+      "Replaced a grants.gov search dependency with in-house OpenSearch (Lucene query syntax, blue/green zero-downtime reindexing) and added pgvector-based RAG search plus a grant Q&A chat assistant.",
+      "Shipped a data-dense React/MUI/Redux frontend and deployed the system (Flask + React SPA, MySQL/OpenSearch/pgvector) on OpenShift with a weekly Kubernetes CronJob crawl.",
+    ],
+  },
+  {
+    date: "May 2026 — Jun 2026",
     title: "Software Development Intern",
     company: "Channel Core",
     location: "Irvine, California",
     titleLink: "https://www.channelcore.io/",
     tags: ["OAuth", "Node.js", "PostgreSQL", "Neon", "AWS S3", "CI/CD"],
     body: [
-      "Integrating 6 social platforms (Instagram, YouTube, TikTok, LinkedIn, Snapchat, X) via OAuth with automatic token refresh and credential rotation, syncing 500+ creator records daily with 0 data loss.",
-      "Architecting separate dev/prod environments on Neon with automated S3 backups and branch protection — serving 150+ creators with zero risk of dev changes affecting live users.",
+      "Integrated 6 social platforms (Instagram, YouTube, TikTok, LinkedIn, Snapchat, X) via OAuth with automatic token refresh and credential rotation, syncing 500+ creator records daily with 0 data loss.",
+      "Architected separate dev/prod environments on Neon with automated S3 backups and branch protection — serving 150+ creators with zero risk of dev changes affecting live users.",
       "Built a video-level analytics pipeline using YouTube Data API v3 + Analytics API v2, modelled with a Drizzle ORM schema. Debugged a Neon HTTP driver vs. standard Postgres discrepancy in .returning() behavior that silently dropped insert results.",
       "Worked around LinkedIn OAuth's r_dma_portability_3rd_party scope being EEA-only — restructured the token exchange flow so non-EEA users don't hit a silent auth failure.",
     ],
