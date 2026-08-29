@@ -108,10 +108,30 @@ export const work = [
 export const projects = [
   {
     date: "2026",
+    title: "Optimus - Feature Flag Library",
+    titleLink: "https://optimus.adityasawant.dev",
+    location: "Personal — developer tooling",
+    tags: ["TypeScript", "React", "Angular", "Node.js", "Monorepo"],
+    body: [
+      "A framework-agnostic feature-flags library published as 5 packages under @useoptimus on npm, with adapters for React, Angular, and Node/SSR. Unified three flag primitives (boolean, variant, value) with composable traits instead of a separate evaluation engine per flag kind, and built deterministic bucketing (FNV-1a + avalanche finalizer) with mandatory per-flag salting so rollouts across flags never correlate. Shipped with a full Astro/Starlight documentation site and an SSR contract where the server evaluates once and the client hydrates without re-evaluating.",
+    ],
+  },
+  {
+    date: "2026",
+    title: "Larder",
+    titleLink: "https://larder.adityasawant.dev",
+    location: "Personal — QoL App",
+    tags: ["Next.js", "React", "MongoDB", "better-auth", "Capacitor", "Tailwind", "shadcn/ui"],
+    body: [
+      "Pantry & shared grocery app — track household inventory, shared pantry with invites, grocery lists, consume/convert/clear-out flows, cross-platform via Capacitor (web + iOS + Android).",
+    ],
+  },
+  {
+    date: "2026",
     title: "bro-cli",
     titleLink: "https://bro.adityasawant.dev",
     location: "Personal — systems tooling",
-    tags: ["Rust", "TOML", "clap", "🚧 In Progress"],
+    tags: ["Rust", "TOML", "clap"],
     body: [
       "A CLI tool built around an emit-and-eval pattern for shell-stateful commands — the shell emits a command string, the CLI evaluates and reacts to it, rather than trying to mutate shell state directly. Flat-file TOML backend; subcommands via clap.",
     ],
