@@ -3,8 +3,18 @@ import GenerativeCanvas from "./components/GenerativeCanvas";
 import Demo from "./components/Demos";
 import { profile, intro, projects, earlier, work, education, talks, contacts } from "./data";
 
+// noreferrer hides us from the target, so links to my own subdomains carry UTM tags instead:
+// their Vantage sources then count visits from here under Acquisition.
+const utm = (href) => {
+  const u = new URL(href);
+  if (!u.hostname.endsWith(".adityasawant.dev")) return href;
+  u.searchParams.set("utm_source", "adityasawant.dev");
+  u.searchParams.set("utm_medium", "portfolio");
+  return u.toString();
+};
+
 const Out = ({ href, children, ...rest }) => (
-  <a href={href} target="_blank" rel="noreferrer" {...rest}>
+  <a href={utm(href)} target="_blank" rel="noreferrer" {...rest}>
     {children}
   </a>
 );
