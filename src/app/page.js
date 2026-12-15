@@ -1,87 +1,129 @@
+import Image from "next/image";
 import GenerativeCanvas from "./components/GenerativeCanvas";
-import Orbs from "./components/Orbs";
-import Nav from "./components/Nav";
-import Hero from "./components/Hero";
-import Section from "./components/Section";
-import Entry from "./components/Entry";
-import Reveal from "./components/Reveal";
-import { about, work, projects, education, talks, contacts } from "./data";
+import Demo from "./components/Demos";
+import { profile, intro, projects, earlier, work, education, talks, contacts } from "./data";
+
+const Out = ({ href, children, ...rest }) => (
+  <a href={href} target="_blank" rel="noreferrer" {...rest}>
+    {children}
+  </a>
+);
 
 export default function Home() {
-  const year = new Date().getFullYear();
-
   return (
     <>
-      <GenerativeCanvas />
-      <Orbs />
-      <div className="bg-veil" aria-hidden="true" />
-      <Nav />
+      <nav className="top" aria-label="Main">
+        <div className="wrap">
+          <a href="#top" className="brand">adityasawant.dev</a>
+          <div>
+            <a href="#projects">Projects</a>
+            <a href="#experience">Experience</a>
+            <a href="#contact">Contact</a>
+          </div>
+        </div>
+      </nav>
 
-      <div className="shell">
-        <Hero />
-
-        <main>
-          <Section id="about" index="01" title="About">
-            <Reveal>
-              <p className="about-lead">{about}</p>
-            </Reveal>
-          </Section>
-
-          <Section id="work" index="02" title="Work Experience">
-            {work.map((item, i) => (
-              <Entry key={item.title + item.date} item={item} delay={Math.min(i, 3) * 0.05} />
-            ))}
-          </Section>
-
-          <Section id="projects" index="03" title="Projects">
-            {projects.map((item, i) => (
-              <Entry key={item.title} item={item} delay={Math.min(i, 3) * 0.05} />
-            ))}
-          </Section>
-
-          <Section id="education" index="04" title="Education">
-            {education.map((item) => (
-              <Entry key={item.title} item={item} />
-            ))}
-          </Section>
-
-          <Section id="talks" index="05" title="Featured Talks">
-            {talks.map((item) => (
-              <Entry key={item.title} item={item} />
-            ))}
-          </Section>
-
-          <Section id="contact" index="06" title="Contact">
-            <div className="contact-list">
-              {contacts.map((c, i) => {
-                const external = !c.href.startsWith("mailto:");
-                return (
-                  <Reveal
-                    as="a"
-                    key={c.label}
-                    className="contact-row"
-                    href={c.href}
-                    delay={i * 0.05}
-                    {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
-                  >
-                    <span className="clabel">{c.label}</span>
-                    <span className="cval">
-                      {c.value}
-                      <span className="arrow" aria-hidden="true">
-                        ↗
-                      </span>
-                    </span>
-                  </Reveal>
-                );
-              })}
+      <header className="hero" id="top">
+        <GenerativeCanvas />
+        <div className="wrap hero-in">
+          <div>
+            <h1>Aditya Sawant</h1>
+            <p className="intro">{intro}</p>
+            <div className="row">
+              <a className="btn solid" href="#projects">Try the projects</a>
+              <Out className="btn" href={profile.resume}>Résumé</Out>
             </div>
-          </Section>
-        </main>
+          </div>
+          <aside>
+            <Image src={profile.headshot} alt="Aditya Sawant" width={320} height={320} priority />
+            <p className="status">{profile.status}</p>
+            <p>MS Computer Science, University at Buffalo. Based in {profile.location}.</p>
+          </aside>
+        </div>
+      </header>
 
-        <footer className="foot">
-          © {year} Aditya Sawant · built with 💖
-        </footer>
-      </div>
+      <main className="wrap">
+        <section id="projects">
+          <h2>Things you can poke at</h2>
+          <div className="grid">
+            {projects.map((p) => (
+              <article key={p.id} className={`card ${p.size} ${p.id}`}>
+                <div className="about">
+                  <h3>{p.title}</h3>
+                  <p>{p.line}</p>
+                  <p className="stack">{p.stack}</p>
+                  {p.links.length > 0 && (
+                    <div className="links">
+                      {p.links.map((l) => (
+                        <Out key={l.href} href={l.href} aria-label={`${p.title} ${l.label}`}>{l.label}</Out>
+                      ))}
+                    </div>
+                  )}
+                </div>
+                <Demo id={p.demo} />
+              </article>
+            ))}
+          </div>
+
+          <ul className="list">
+            {earlier.map((e) => (
+              <li key={e.title}>
+                <strong>{e.href ? <Out href={e.href}>{e.title}</Out> : e.title}</strong>
+                <span>{e.note}</span>
+                <time>{e.year}</time>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section id="experience">
+          <h2>Where I&apos;ve worked</h2>
+          {work.map((w, i) => (
+            <details key={w.company + w.date} open={i === 0}>
+              <summary>
+                <strong>{w.company}</strong>
+                <span>{w.title}</span>
+                <time>{w.date}</time>
+              </summary>
+              <div className="more">
+                {w.body.map((b) => (
+                  <p key={b}>{b}</p>
+                ))}
+                <p className="stack">{w.tags.join(", ")}</p>
+              </div>
+            </details>
+          ))}
+        </section>
+
+        <section className="pair">
+          {[["Education", education], ["Talks", talks]].map(([title, items]) => (
+            <div key={title}>
+              <h2>{title}</h2>
+              {items.map((e) => (
+                <article key={e.title}>
+                  <h3>{e.titleLink ? <Out href={e.titleLink}>{e.title}</Out> : e.title}</h3>
+                  <p className="stack">{e.date}, {e.location}</p>
+                  {e.body.map((b) => (
+                    <p key={b}>{b}</p>
+                  ))}
+                </article>
+              ))}
+            </div>
+          ))}
+        </section>
+
+        <section id="contact">
+          <h2>Say hello</h2>
+          <a className="mail" href={`mailto:${profile.email}`}>{profile.email}</a>
+          <div className="links">
+            {contacts.slice(1).map((c) => (
+              <Out key={c.label} href={c.href}>{c.label}</Out>
+            ))}
+          </div>
+        </section>
+
+        <footer>© {new Date().getFullYear()} Aditya Sawant, built with 💖</footer>
+      </main>
     </>
   );
 }

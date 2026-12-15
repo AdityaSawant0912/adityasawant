@@ -42,15 +42,15 @@ export default function GenerativeCanvas() {
 
     const resize = () => {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
-      w = window.innerWidth;
-      h = window.innerHeight;
+      w = canvas.parentElement.clientWidth;
+      h = canvas.parentElement.clientHeight;
       canvas.width = Math.floor(w * dpr);
       canvas.height = Math.floor(h * dpr);
       canvas.style.width = w + "px";
       canvas.style.height = h + "px";
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       // paint base so first frames aren't transparent-flicker
-      ctx.fillStyle = "rgba(15,18,30,1)";
+      ctx.fillStyle = "rgba(12,15,29,1)";
       ctx.fillRect(0, 0, w, h);
       seed();
     };
@@ -70,7 +70,7 @@ export default function GenerativeCanvas() {
       t += 0.0016;
 
       // fade previous frame -> trails
-      ctx.fillStyle = "rgba(15,18,30,0.055)";
+      ctx.fillStyle = "rgba(12,15,29,0.055)";
       ctx.fillRect(0, 0, w, h);
 
       ctx.globalCompositeOperation = "lighter";
@@ -79,8 +79,20 @@ export default function GenerativeCanvas() {
       for (const p of particles) {
         let ang = field(p.x, p.y, t);
 
-        // TODO: cursor bends the field — revisit later
-        // if (pointer.active) { ... }
+        // the cursor stirs a vortex into the field
+        if (pointer.active) {
+          const dx = p.x - pointer.x;
+          const dy = p.y - pointer.y;
+          const d = Math.hypot(dx, dy);
+          if (d < 220) {
+            const pull = 1 - d / 220;
+            const swirl = Math.atan2(dy, dx) + Math.PI / 2;
+            ang = Math.atan2(
+              Math.sin(ang) * (1 - pull) + Math.sin(swirl) * pull,
+              Math.cos(ang) * (1 - pull) + Math.cos(swirl) * pull
+            );
+          }
+        }
 
         const nx = p.x + Math.cos(ang) * 1.5;
         const ny = p.y + Math.sin(ang) * 1.5;
@@ -120,8 +132,9 @@ export default function GenerativeCanvas() {
     };
 
     const onMove = (e) => {
-      pointer.x = e.clientX;
-      pointer.y = e.clientY;
+      const r = canvas.getBoundingClientRect();
+      pointer.x = e.clientX - r.left;
+      pointer.y = e.clientY - r.top;
       pointer.active = true;
     };
     const onLeave = () => (pointer.active = false);
