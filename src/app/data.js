@@ -16,22 +16,38 @@ export const profile = {
   email: "arsawant09@gmail.com",
 };
 
-export const about =
-  "I like taking systems from whiteboard to production. That's meant building a 68-component design system used by 80M+ people at CarTrade, an EHS job board now in beta with 4,000+ users, and analytics pipelines at ChannelCore syncing hundreds of creator records a day. I'm currently finishing my MS in Computer Science at the University at Buffalo, and I still find time to teach and build side projects like bro-cli, a Rust CLI tool.";
+export const intro =
+  "Full-stack engineer. I build libraries, tools and products you can try. At work I've shipped a CRM that replaced five sales tools, an EHS job board serving 4,000+ users, and UI components for a site with 80M monthly users.";
 
 export const work = [
   {
+    date: "Aug 2026 — Present",
+    title: "Software Development Intern",
+    company: "Safety Knights",
+    location: "Buffalo, New York",
+    titleLink: "https://www.safetyknights.com/",
+    tags: ["TypeScript", "React", "Node.js", "PostgreSQL", "Redis", "GitHub Actions", "Docker"],
+    body: [
+      "Back for a second term. Built an internal sales CRM that replaced 5 separate sales and marketing tools, so a 3-person team works from one login instead of five.",
+      "Automated lead intake with REST APIs, webhooks and Node.js background jobs that pull in leads, email results and social stats, merge duplicate contacts and flag people already being contacted. Cut about 12 hours a week of manual data entry.",
+      "Replaced manual monthly reports with automated ones showing each partner what their package delivered.",
+      "Added role-based logins, plus Slack and email alerts from a Redis job queue, so each person sees only their own work and hears about new tasks the moment they're assigned.",
+      "Set up CI/CD with GitHub Actions and Docker: 1,500+ automated tests on every change, updates shipped in about 5 minutes. Delivered as a solo developer working with AI coding agents.",
+    ],
+  },
+  {
     date: "Feb 2026 — Present",
-    title: "Research Assistant",
-    company: "CUBS — SUNY Research Foundation",
+    title: "Research Assistant (Part-Time)",
+    company: "CUBS Lab — SUNY Research Foundation",
     location: "Buffalo, New York",
     titleLink: "https://www.buffalo.edu/cubs.html",
-    tags: ["Python", "Playwright", "LLM/RAG", "OpenSearch", "pgvector", "React", "OpenShift"],
+    tags: ["Python", "Flask", "Playwright", "LLM/RAG", "OpenSearch", "pgvector", "React", "OpenShift", "SAML SSO"],
     body: [
       "Designed a 3-stage async streaming pipeline (scrape → LLM extract → persist) with backpressure-bounded queues across Playwright/BeautifulSoup scrapers for NIH, PCORI, and AAMC grant sources — retry-only persistence keeps the happy path off disk.",
       "Built a dual-strategy LLM extraction system (field-level summarization vs. full-document structured extraction) against an OpenAI-compatible gateway, replacing brittle per-field scraping.",
       "Replaced a grants.gov search dependency with in-house OpenSearch (Lucene query syntax, blue/green zero-downtime reindexing) and added pgvector-based RAG search plus a grant Q&A chat assistant.",
       "Shipped a data-dense React/MUI/Redux frontend and deployed the system (Flask + React SPA, MySQL/OpenSearch/pgvector) on OpenShift with a weekly Kubernetes CronJob crawl.",
+      "Closed a security gap by moving the Flask API behind university single sign-on (SAML), so only authenticated users can reach grant data.",
     ],
   },
   {
@@ -56,21 +72,23 @@ export const work = [
     titleLink: "https://www.safetyknights.com/",
     tags: ["Express", "Node.js", "Angular", "MongoDB", "GridFS", "node-cron", "CI/CD"],
     body: [
-      "Shipped a production EHS job board with 4,000 beta users: Express/Node.js API (75+ endpoints, AES-256 encryption), Angular v17 SSR frontend, and a standalone admin console — three independently deployable codebases.",
+      "Shipped an EHS job board now serving 4,000+ users: Express/Node.js API (75+ endpoints, AES-256 encryption), Angular v17 SSR frontend, and a standalone admin console — three independently deployable codebases.",
       "Modelled the data layer with 4 Mongoose schemas — compound, geospatial, and full-text indexes. Multi-axis job search and hourly listing expiration via node-cron.",
       "Built full candidate pipeline — GridFS document storage, 5-stage status tracking, 3 automated email flows — with admin filtering by location, experience, and certification.",
     ],
   },
   {
-    date: "Sep 2024 — Jun 2025",
+    date: "Aug 2024 — Jun 2025",
     title: "Software Development Engineer",
     company: "Carwale [CarTrade Tech]",
     location: "Mumbai, India",
     titleLink: "https://www.carwale.com/",
-    tags: ["React", "Redux", "JavaScript", ".NET", "MySQL", "CI/CD"],
+    tags: ["React", "React Native", "TypeScript", "Redux", ".NET", "MySQL", "CI/CD"],
     body: [
-      "Shipped a 68-component Oxygen Design System — improved accessibility and performance for a user base in the millions.",
+      "Maintained the Oxygen Design System, a shared library of 70+ React and React Native components used across a site with 80M monthly users, cutting bundle size 10% on key pages.",
+      "Led dark mode for 60+ React Native components using React Context, so themes switch instantly with no reload.",
       "Built React/Redux frontends across multiple product verticals; cut page load times via DOM restructuring, lazy loading, and image-rendering improvements.",
+      "Used AI coding tools to cut a two-week migration across 250+ files to 2 days.",
       "Built developer tooling (unused-CSS detection, import management, build optimization) and a modular Template Engine for ad generation; led responsive micro-site and dynamic UI development.",
     ],
   },
@@ -105,92 +123,90 @@ export const work = [
   },
 ];
 
+// Featured projects. `demo` picks the interactive panel in components/Demos.js.
 export const projects = [
   {
-    date: "2026",
-    title: "Optimus - Feature Flag Library",
-    titleLink: "https://optimus.adityasawant.dev",
-    location: "Personal — developer tooling",
-    tags: ["TypeScript", "React", "Angular", "Node.js", "Monorepo"],
-    body: [
-      "A framework-agnostic feature-flags library published as 5 packages under @useoptimus on npm, with adapters for React, Angular, and Node/SSR. Unified three flag primitives (boolean, variant, value) with composable traits instead of a separate evaluation engine per flag kind, and built deterministic bucketing (FNV-1a + avalanche finalizer) with mandatory per-flag salting so rollouts across flags never correlate. Shipped with a full Astro/Starlight documentation site and an SSR contract where the server evaluates once and the client hydrates without re-evaluating.",
+    id: "optimus",
+    title: "Optimus",
+    line: "Zero-dependency feature flags for TypeScript, with React, Angular and Node/SSR adapters. Published on npm as @useoptimus.",
+    stack: "TypeScript, React, Angular, Node.js",
+    links: [
+      { label: "Docs", href: "https://optimus.adityasawant.dev" },
+      { label: "Code", href: "https://github.com/AdityaSawant0912/optimus" },
     ],
+    demo: "optimus",
+    size: "wide",
   },
   {
-    date: "2026",
-    title: "Larder",
-    titleLink: "https://larder.adityasawant.dev",
-    location: "Personal — QoL App",
-    tags: ["Next.js", "React", "MongoDB", "better-auth", "Capacitor", "Tailwind", "shadcn/ui"],
-    body: [
-      "Pantry & shared grocery app — track household inventory, shared pantry with invites, grocery lists, consume/convert/clear-out flows, cross-platform via Capacitor (web + iOS + Android).",
-    ],
-  },
-  {
-    date: "2026",
+    id: "bro",
     title: "bro-cli",
-    titleLink: "https://bro.adityasawant.dev",
-    location: "Personal — systems tooling",
-    tags: ["Rust", "TOML", "clap"],
-    body: [
-      "A CLI tool built around an emit-and-eval pattern for shell-stateful commands — the shell emits a command string, the CLI evaluates and reacts to it, rather than trying to mutate shell state directly. Flat-file TOML backend; subcommands via clap.",
+    line: "A Rust alias manager. It emits shell code for your shell to evaluate, so cd and venv activation stick.",
+    stack: "Rust, TOML, clap",
+    links: [
+      { label: "Site", href: "https://bro.adityasawant.dev" },
+      { label: "Code", href: "https://github.com/AdityaSawant0912/bro-cli" },
     ],
+    demo: "bro",
+    size: "narrow",
   },
   {
-    date: "2023 — 2024",
-    title: "S3A-Net: Spatial-Spectral Self-Attention Network for Hyperspectral Image Classification",
-    location: "Final-year major project",
-    tags: ["Python", "PyTorch", "Few-Shot Learning", "Remote Sensing"],
-    body: [
-      "Implemented and co-researched S3A-Net, a self-attention network for few-shot hyperspectral image classification, under Dr. Manimala Mahato and Prof. Biplab Banerjee. Built the architecture to capture joint spatial and spectral features and ran classification experiments showing strong accuracy with limited labeled data.",
+    id: "herald",
+    title: "Herald",
+    line: "Notification delivery for Node: Slack, email and in-app, with retries and idempotency, recorded in your own database. Pre-release on npm.",
+    stack: "TypeScript, Node.js, Postgres",
+    links: [
+      { label: "Docs", href: "https://herald.adityasawant.dev" },
+      { label: "Code", href: "https://github.com/AdityaSawant0912/herald" },
     ],
+    demo: "herald",
+    size: "half",
   },
   {
-    date: "2022 — 2023",
-    title: "Plan It",
-    location: "Third-year minor project",
-    tags: ["NLP"],
-    body: [
-      "Task-management app with NLP for natural-language task input and smart suggestions. Tuned parsing accuracy through framework selection, iterative training, and testing. Supports personal and team-level organization with collaboration.",
+    id: "vantage",
+    title: "Vantage",
+    line: "Self-hosted web analytics. A client tracker and an infra-free core, with Redis, BullMQ and Postgres adapters.",
+    stack: "TypeScript, Redis, Postgres",
+    links: [
+      { label: "Docs", href: "https://vantage.adityasawant.dev" },
+      { label: "Code", href: "https://github.com/AdityaSawant0912/vantage" },
     ],
+    demo: "vantage",
+    size: "half",
   },
   {
-    date: "2021 — 2022",
-    title: "Project Gallery",
-    location: "Second-year minor project",
-    tags: [],
-    body: [
-      "Platform for SAKEC students to showcase and discover projects — tackled third-party image hosting and session security. Fosters collaboration and knowledge sharing across the college.",
-    ],
+    id: "syllabus",
+    title: "Syllabus Compliance Agent",
+    line: "CSE 510 team project, where I led the agent and workflow design. It reads a UB syllabus, flags missing or conflicting required policies with quotes, and hands a person the final call. On unseen syllabi it caught 11 of 12 planted problems and never passed a non-compliant one.",
+    stack: "Python, Postgres, Docker, OpenShift",
+    links: [],
+    demo: "syllabus",
+    size: "wide",
   },
   {
-    date: "2020 — 2023",
-    title: "Mini Projects in P5.js",
-    titleLink: "https://p5.adityasawant.dev",
-    location: "Personal — creative coding",
-    tags: ["JavaScript", "P5.js", "Creative Coding"],
-    body: [
-      "A collection of visual experiments and game remakes: ray tracing (2D & 3D), fractal-tree animations, Flappy Bird, Game of Life, Minesweeper, Snake. Also A*, 8 Queens, K-means, Epsilon-NFA simulation. Each one a hands-on excuse to understand something deeply.",
-    ],
+    id: "larder",
+    title: "Larder",
+    line: "A shared pantry and grocery app for web, iOS and Android.",
+    stack: "Next.js, MongoDB, Capacitor",
+    links: [{ label: "Open app", href: "https://larder.adityasawant.dev" }],
+    demo: "larder",
+    size: "narrow",
   },
-  // {
-  //   date: "2018 — 2020",
-  //   title: "Green Light for Emergency Vehicles",
-  //   location: "NES Ratnam & WMJC",
-  //   tags: ["Arduino", "Bluetooth"],
-  //   body: [
-  //     "Arduino transponder system that talks to traffic signals to grant green-light priority to emergency vehicles. Built in junior college; designed to extend to WiFi-connected signals.",
-  //   ],
-  // },
-  // {
-  //   date: "2018",
-  //   title: "Salary Management Software",
-  //   location: "First real project",
-  //   tags: ["Python"],
-  //   body: [
-  //     "First full-fledged software project — a Python app to calculate and manage employee salaries. Built under mentorship to learn data handling, calculations, and basic UI design.",
-  //   ],
-  // },
+];
+
+export const earlier = [
+  {
+    title: "S3A-Net",
+    note: "Self-attention network for few-shot hyperspectral image classification, co-researched under Dr. Manimala Mahato and Prof. Biplab Banerjee.",
+    year: "2023 — 2024",
+  },
+  { title: "Plan It", note: "Task manager that takes natural-language input.", year: "2022 — 2023" },
+  { title: "Project Gallery", note: "Where SAKEC students showcase their projects.", year: "2021 — 2022" },
+  {
+    title: "P5.js experiments",
+    note: "Ray tracing, fractal trees, Game of Life, A* and game remakes.",
+    year: "2020 — 2023",
+    href: "https://p5.adityasawant.dev",
+  },
 ];
 
 export const education = [
