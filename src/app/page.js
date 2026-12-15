@@ -47,7 +47,7 @@ export default function Home() {
           <h2>Things you can poke at</h2>
           <div className="grid">
             {projects.map((p) => (
-              <article key={p.id} className={`card ${p.size} ${p.id}`}>
+              <article key={p.id} className={`card ${p.size} ${p.id}`} data-vantage-type="project" data-vantage-id={p.id}>
                 <div className="about">
                   <h3>{p.title}</h3>
                   <p>{p.line}</p>
@@ -122,7 +122,10 @@ export default function Home() {
           </div>
         </section>
 
-        <footer>© {new Date().getFullYear()} Aditya Sawant, built with 💖</footer>
+        <footer>
+          © {new Date().getFullYear()} Aditya Sawant, built with 💖. Visits are measured with my own{" "}
+          <Out href="https://vantage.adityasawant.dev">Vantage</Out> analytics, stored on my database and shared with no one.
+        </footer>
       </main>
     </>
   );

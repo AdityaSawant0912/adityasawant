@@ -1,6 +1,7 @@
 import "./globals.css";
 import "@fontsource-variable/bricolage-grotesque";
 import "@fontsource-variable/jetbrains-mono";
+import Analytics from "./analytics";
 
 export const metadata = {
   metadataBase: new URL("https://adityasawant.dev"),
@@ -30,7 +31,10 @@ export const viewport = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }
