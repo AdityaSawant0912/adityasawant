@@ -1,6 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { track } from "../analytics";
+
+const use = (demo, action, value) => track("demo.use", { demo, action, value: value ?? null });
 
 // --- Optimus: the same bucketing maths as @useoptimus/core ---
 function fnv1a(input) {
@@ -32,11 +35,11 @@ function Optimus() {
     <div className="demo">
       <div className="row">
         {["new-checkout", "dark-mode"].map((f) => (
-          <button key={f} type="button" aria-pressed={flag === f} onClick={() => setFlag(f)}>
+          <button key={f} type="button" aria-pressed={flag === f} onClick={() => (setFlag(f), use("optimus", "flag", f))}>
             {f}
           </button>
         ))}
-        <button type="button" className="kill" aria-pressed={killed} onClick={() => setKilled(!killed)}>
+        <button type="button" className="kill" aria-pressed={killed} onClick={() => (setKilled(!killed), use("optimus", "kill", !killed))}>
           {killed ? "kill switch: on" : "kill switch"}
         </button>
       </div>
@@ -49,7 +52,8 @@ function Optimus() {
         {killed
           ? `Killed: enabled: false turns ${flag} off for all 100 users, whatever the rollout`
           : `Roll out to ${pct}% — ${on.filter(Boolean).length} of 100 users get it`}
-        <input type="range" min="0" max="100" value={pct} disabled={killed} onChange={(e) => setPct(+e.target.value)} />
+        <input type="range" min="0" max="100" value={pct} disabled={killed} onChange={(e) => setPct(+e.target.value)}
+          onPointerUp={() => use("optimus", "rollout", pct)} onKeyUp={() => use("optimus", "rollout", pct)} />
       </label>
     </div>
   );
@@ -68,7 +72,7 @@ function Bro() {
     <div className="demo">
       <div className="row">
         {BRO.map((b, n) => (
-          <button key={b.cmd} type="button" aria-pressed={i === n} onClick={() => setI(n)}>
+          <button key={b.cmd} type="button" aria-pressed={i === n} onClick={() => (setI(n), use("bro", "command", b.cmd))}>
             {b.cmd}
           </button>
         ))}
@@ -100,7 +104,7 @@ function Herald() {
   };
   return (
     <div className="demo">
-      <button type="button" className="go" disabled={step === 1 || step === 2} onClick={() => setStep(1)}>
+      <button type="button" className="go" disabled={step === 1 || step === 2} onClick={() => (setStep(1), use("herald", "send"))}>
         Send lead.created
       </button>
       <ul className="lanes" aria-live="polite">
@@ -152,7 +156,7 @@ function Vantage() {
           </li>
         ))}
       </ul>
-      <small>Your clicks and scrolls on this page. Nothing leaves your browser.</small>
+      <small>Your clicks and scrolls on this page. The real Vantage tracker records this visit too, for my own analytics.</small>
     </div>
   );
 }
@@ -198,7 +202,7 @@ function Syllabus() {
     <div className="demo">
       <div className="row">
         {SYLLABI.map((x, n) => (
-          <button key={x.name} type="button" aria-pressed={i === n} onClick={() => setI(n)}>
+          <button key={x.name} type="button" aria-pressed={i === n} onClick={() => (setI(n), use("syllabus", "sample", x.name))}>
             {x.name}
           </button>
         ))}
@@ -228,7 +232,7 @@ function Larder() {
         {Object.entries(stock).map(([k, v]) => (
           <li key={k}>
             <span>{v ? k : `${k} (on grocery list)`}</span>
-            <button type="button" onClick={() => setStock({ ...stock, [k]: v ? v - 1 : 3 })}>
+            <button type="button" onClick={() => (setStock({ ...stock, [k]: v ? v - 1 : 3 }), use("larder", v ? "use" : "bought", k))}>
               {v ? `use 1 of ${v}` : "bought"}
             </button>
           </li>
