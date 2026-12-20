@@ -126,6 +126,15 @@ export const work = [
 // Featured projects. `demo` picks the interactive panel in components/Demos.js.
 export const projects = [
   {
+    id: "syllabus",
+    title: "Syllabus Compliance Agent",
+    line: "CSE 510 team project, where I led the agent and workflow design. It reads a UB syllabus, flags missing or conflicting required policies with quotes, and hands a person the final call. On unseen syllabi it caught 11 of 12 planted problems and never passed a non-compliant one.",
+    stack: "Python, Postgres, Docker, OpenShift",
+    links: [],
+    demo: "syllabus",
+    size: "full",
+  },
+  {
     id: "optimus",
     title: "Optimus",
     line: "Zero-dependency feature flags for TypeScript, with React, Angular and Node/SSR adapters. Published on npm as @useoptimus.",
@@ -174,12 +183,15 @@ export const projects = [
     size: "half",
   },
   {
-    id: "syllabus",
-    title: "Syllabus Compliance Agent",
-    line: "CSE 510 team project, where I led the agent and workflow design. It reads a UB syllabus, flags missing or conflicting required policies with quotes, and hands a person the final call. On unseen syllabi it caught 11 of 12 planted problems and never passed a non-compliant one.",
-    stack: "Python, Postgres, Docker, OpenShift",
-    links: [],
-    demo: "syllabus",
+    id: "kibitz",
+    title: "Kibitz",
+    line: "Free chess game review that runs in your browser. Stockfish in WebAssembly labels every move of your chess.com games, and a Chrome extension opens the review the moment a game ends. No account, no server.",
+    stack: "Next.js, TypeScript, Stockfish WASM, IndexedDB, Chrome extension",
+    links: [
+      { label: "Open app", href: "https://kibitz.adityasawant.dev" },
+      { label: "Code", href: "https://github.com/AdityaSawant0912/kibitz" },
+    ],
+    demo: "kibitz",
     size: "wide",
   },
   {
