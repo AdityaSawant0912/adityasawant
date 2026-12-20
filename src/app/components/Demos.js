@@ -223,6 +223,92 @@ function Syllabus() {
   );
 }
 
+// --- Kibitz: pick Black's reply in a real opening trap; evals are Stockfish 19 at depth 20 ---
+// Position after 1.e4 e5 2.Qh5 Nc6 3.Bc4 (Black to move, -0.24). Labels use Kibitz's own
+// thresholds on expected-points loss.
+const START = [
+  "r.bqkbnr",
+  "pppp.ppp",
+  "..n.....",
+  "....p..Q",
+  "..B.P...",
+  "........",
+  "PPPP.PPP",
+  "RNB.K.NR",
+];
+const GLYPH = { k: "♚", q: "♛", r: "♜", b: "♝", n: "♞", p: "♟" };
+const KIBITZ = [
+  { san: "g6", from: "g7", to: "g6", label: "best", evalText: "−0.38", note: "Kicks the queen and keeps f7 covered." },
+  { san: "Qe7", from: "d8", to: "e7", label: "good", evalText: "0.00", note: "Guards f7, but blocks the bishop." },
+  { san: "Nh6", from: "g8", to: "h6", label: "good", evalText: "+0.24", note: "Covers f7 from the rim." },
+  { san: "Nf6??", from: "g8", to: "f6", label: "blunder", evalText: "M1", note: "Attacks the queen, but leaves f7 open.", reply: { san: "Qxf7#", from: "h5", to: "f7" } },
+];
+const LABEL = { best: "Best", good: "Good", blunder: "Blunder" };
+const sqAt = (sq) => [8 - +sq[1], sq.charCodeAt(0) - 97];
+const moved = (board, { from, to }) => {
+  const b = board.map((r) => r.split(""));
+  const [fr, fc] = sqAt(from);
+  const [tr, tc] = sqAt(to);
+  b[tr][tc] = b[fr][fc];
+  b[fr][fc] = ".";
+  return b.map((r) => r.join(""));
+};
+
+function Kibitz() {
+  const [pick, setPick] = useState(null);
+  const [replied, setReplied] = useState(false);
+  const m = KIBITZ.find((k) => k.san === pick);
+  useEffect(() => {
+    setReplied(false);
+    if (!m?.reply) return;
+    const t = setTimeout(() => setReplied(true), 900); // White answers the blunder
+    return () => clearTimeout(t);
+  }, [m]);
+  let board = m ? moved(START, m) : START;
+  if (m?.reply && replied) board = moved(board, m.reply);
+  const last = m?.reply && replied ? m.reply : m;
+  return (
+    <div className="demo kibitz-demo">
+      <div className="kb-play">
+        <div className="kb-board" role="img" aria-label={m ? `Position after ${m.san}${replied && m.reply ? ` ${m.reply.san}` : ""}` : "Position after 1.e4 e5 2.Qh5 Nc6 3.Bc4, Black to move"}>
+          {board.flatMap((row, r) =>
+            row.split("").map((ch, c) => {
+              const sq = String.fromCharCode(97 + c) + (8 - r);
+              const hl = last && (sq === last.from || sq === last.to);
+              return (
+                <span key={sq} className={`${(r + c) % 2 ? "dk" : "lt"}${hl ? " hl" : ""}`}>
+                  {ch !== "." && <i className={ch === ch.toUpperCase() ? "w" : "b"}>{GLYPH[ch.toLowerCase()] + "\uFE0E"}</i>}
+                </span>
+              );
+            }),
+          )}
+        </div>
+        <div className="kb-side">
+          <p>Black to move. White threatens Qxf7#. Your reply?</p>
+          <div className="row">
+            {KIBITZ.map((k) => (
+              <button key={k.san} type="button" aria-pressed={pick === k.san} onClick={() => (setPick(k.san), use("kibitz", "move", k.san))}>
+                {k.san.replace("??", "")}
+              </button>
+            ))}
+          </div>
+          <p className="kb-verdict" aria-live="polite" data-label={m?.label}>
+            {m ? (
+              <>
+                <strong>{LABEL[m.label]}</strong> {m.evalText}. {m.note}
+                {m.reply && replied && ` White plays ${m.reply.san}.`}
+              </>
+            ) : (
+              "Pick a move to see how Kibitz labels it."
+            )}
+          </p>
+        </div>
+      </div>
+      <small>Real Stockfish 19 evaluations (depth 20), labelled with the same thresholds the app uses.</small>
+    </div>
+  );
+}
+
 // --- Larder ---
 function Larder() {
   const [stock, setStock] = useState({ Eggs: 6, "Oat milk": 2, Rice: 1 });
@@ -242,7 +328,7 @@ function Larder() {
   );
 }
 
-const DEMOS = { optimus: Optimus, bro: Bro, herald: Herald, vantage: Vantage, syllabus: Syllabus, larder: Larder };
+const DEMOS = { optimus: Optimus, bro: Bro, herald: Herald, vantage: Vantage, syllabus: Syllabus, kibitz: Kibitz, larder: Larder };
 
 export default function Demo({ id }) {
   const C = DEMOS[id];
